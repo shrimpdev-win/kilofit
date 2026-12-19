@@ -1,0 +1,361 @@
+/*
+ * Inspector, preset editor and confirm dialog: layout only.
+ * Buttons, segments, field errors, kbd and overlines come from controls.css (.pb-*); this sheet places them.
+ */
+.inspector {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: var(--pb-color-card-secondary);
+  border-inline-start: 1px solid var(--pb-color-divider);
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+}
+.inspector *, .workbench-dialog * { box-sizing: border-box; }
+
+/* ── Heading: thumbnail, file name, before → after, compare button ── */
+.ins-heading {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-4);
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--pb-space-4) var(--pb-space-5);
+}
+.ins-selected-file { min-width: 0; flex: 1; }
+.ins-compare-button { flex: none; }
+.ins-heading h2, .dialog-heading h2 {
+  font: var(--pb-font-subtitle);
+  margin: 0;
+}
+.ins-heading h2, .ins-heading-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ins-heading-meta {
+  font: var(--pb-font-caption);
+  color: var(--pb-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-top: var(--pb-space-1);
+}
+.ins-heading-meta b { color: var(--pb-color-success); font-weight: var(--pb-font-weight-strong); }
+/* Failed or unestimable: no green figure, the reason in the status colour instead. */
+.ins-heading-meta.is-failed span { color: var(--pb-color-critical); font-weight: var(--pb-font-weight-strong); }
+.ins-heading-meta.is-caution span { color: var(--pb-color-caution); font-weight: var(--pb-font-weight-strong); }
+.ins-thumb {
+  display: grid;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  color: var(--pb-color-text-secondary);
+  border: 1px solid var(--pb-color-card-stroke);
+  background: var(--pb-color-card);
+  border-radius: var(--pb-radius-control);
+  overflow: hidden;
+}
+.ins-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Tabs ── */
+.ins-tabs {
+  flex: none;
+  display: flex;
+  gap: var(--pb-space-1);
+  align-items: stretch;
+  padding: 0 var(--pb-space-4);
+  border-block-end: 1px solid var(--pb-color-divider);
+}
+.ins-tabs button {
+  position: relative;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  border-radius: var(--pb-radius-control) var(--pb-radius-control) 0 0;
+  min-width: 0;
+  height: var(--pb-size-control-large);
+  padding: var(--pb-space-1);
+  font: var(--pb-font-body);
+  color: var(--pb-color-text-secondary);
+  white-space: nowrap;
+  transition: background-color var(--pb-motion-fast), color var(--pb-motion-fast);
+}
+.ins-tabs button:hover { color: var(--pb-color-text-primary); }
+.ins-tabs button[aria-selected="true"] { color: var(--pb-color-text-primary); font-weight: var(--pb-font-weight-strong); }
+.ins-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 24px;
+  height: 3px;
+  background: var(--pb-color-accent);
+  border-radius: var(--pb-radius-small);
+  content: "";
+  transform: translateX(-50%);
+}
+
+/* ── Failure / estimate-failure card (first block under the tabs) ── */
+.ins-alert {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pb-space-4);
+  margin: var(--pb-space-4) var(--pb-space-5) 0;
+  padding: var(--pb-space-4) var(--pb-space-5);
+  border: 1px solid color-mix(in srgb, var(--pb-color-critical) 35%, transparent);
+  border-radius: var(--pb-radius-overlay);
+  background: color-mix(in srgb, var(--pb-color-critical) 8%, var(--pb-color-card));
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  overflow-wrap: anywhere;
+  user-select: text;
+  animation: pb-pop-in var(--pb-motion-normal) both;
+}
+.ins-alert > svg { flex: none; margin-top: 0; color: var(--pb-color-critical); }
+.ins-alert > div { min-width: 0; display: grid; gap: var(--pb-space-1); }
+.ins-alert strong { font-weight: var(--pb-font-weight-strong); }
+.ins-alert.is-caution {
+  border-color: color-mix(in srgb, var(--pb-color-caution) 35%, transparent);
+  background: var(--pb-color-caution-bg);
+}
+.ins-alert.is-caution > svg { color: var(--pb-color-caution); }
+
+/* ── Panels and form rows ── */
+.ins-panel {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  flex: 1 1 0;
+  padding: var(--pb-space-5);
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.ins-panel[hidden] { display: none; }
+.ins-lock, .ins-group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rule-sections, .ins-output { display: flex; flex-direction: column; gap: var(--pb-space-4); }
+.ins-group legend { padding: 0 0 var(--pb-space-3); }
+/* Cards. Floating the legend takes it off the fieldset border and into the card. */
+.group-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pb-space-4) var(--pb-space-5);
+  border: 1px solid var(--pb-color-card-stroke);
+  border-radius: var(--pb-radius-overlay);
+  background: var(--pb-color-card);
+}
+.group-card > legend { float: left; width: 100%; }
+.group-card > .ins-field:last-child { margin-bottom: 0; }
+/* Legends without .pb-overline (older markup) still read as section labels. */
+.ins-group legend:not(.pb-overline) { color: var(--pb-color-text-primary); font: var(--pb-font-body-strong); }
+.ins-field {
+  display: grid;
+  grid-template-columns: minmax(76px, 32%) minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--pb-size-control);
+  gap: var(--pb-space-3);
+  margin-bottom: var(--pb-space-2);
+}
+.ins-field > span:first-child { color: var(--pb-color-text-secondary); }
+/* A field error sits under the control column of the row above it. */
+.ins-field-error {
+  margin: calc(var(--pb-space-2) * -1 + var(--pb-space-1)) 0 var(--pb-space-3);
+  padding-inline-start: calc(max(76px, 32%) + var(--pb-space-3));
+}
+.ins-field .pb-select { width: 100%; border-color: var(--pb-color-input-stroke); }
+.ins-field .pb-select[aria-expanded="true"] { border-color: var(--pb-color-accent); }
+.ins-field input:not([type="checkbox"], [type="range"]) {
+  width: 100%;
+  min-width: 0;
+  height: var(--pb-size-control);
+  padding: 0 var(--pb-space-3);
+  background-color: var(--pb-color-control-fill);
+  border: 1px solid var(--pb-color-input-stroke);
+  border-radius: var(--pb-radius-control);
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  transition: border-color var(--pb-motion-fast), background-color var(--pb-motion-fast);
+}
+.ins-field input:not([type="checkbox"], [type="range"]):hover:enabled {
+  background-color: var(--pb-color-control-fill-hover);
+}
+.ins-field input:not([type="checkbox"], [type="range"]):focus { border-color: var(--pb-color-accent); box-shadow: 0 0 0 1px var(--pb-color-accent); outline: none; }
+.ins-field input[aria-invalid="true"], .ins-field .pb-select[aria-invalid="true"] {
+  border-color: var(--pb-color-critical);
+  box-shadow: 0 0 0 1px var(--pb-color-critical);
+}
+.ins-color { display: flex; align-items: center; gap: var(--pb-space-4); }
+.ins-field .ins-color input[type="color"] { flex: none; width: 44px; padding: 3px; }
+.ins-color output { color: var(--pb-color-text-secondary); user-select: text; }
+.ins-check {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-3);
+  min-height: var(--pb-size-target-min);
+}
+.ins-advanced { margin: var(--pb-space-1) 0 0; color: var(--pb-color-text-secondary); font: var(--pb-font-caption); }
+.ins-advanced summary { cursor: pointer; display: list-item; }
+.ins-advanced[open] summary { margin-bottom: var(--pb-space-3); }
+.ins-unit, .ins-dimensions, .ins-quality { display: flex; align-items: center; gap: var(--pb-space-3); min-width: 0; }
+.ins-unit > span, .ins-dimensions > span { color: var(--pb-color-text-secondary); font-variant-numeric: tabular-nums; }
+.ins-quality > input { flex: 1; min-width: 0; width: 100%; }
+.ins-quality output { min-width: 3em; text-align: right; font-variant-numeric: tabular-nums; }
+/* Segment look comes from .pb-segment; this only stretches it across the control column. */
+.ins-segment { display: flex; width: 100%; }
+.ins-segment > button { flex: 1 1 0; padding-inline: var(--pb-space-1); }
+.ins-note { margin: var(--pb-space-2) 0 var(--pb-space-4); color: var(--pb-color-caution); font: var(--pb-font-caption); overflow-wrap: anywhere; }
+.ins-path { display: flex; align-items: center; gap: var(--pb-space-2); margin-bottom: var(--pb-space-3); }
+.ins-path output, .ins-example { color: var(--pb-color-text-secondary); font: var(--pb-font-code); overflow-wrap: anywhere; user-select: text; }
+.ins-path output { flex: 1; min-width: 0; }
+.ins-path .ins-missing-output { color: var(--pb-color-caution); }
+.ins-example { display: flex; flex-wrap: wrap; gap: var(--pb-space-1) var(--pb-space-4); margin: 0 0 var(--pb-space-3); }
+
+/*
+ * Locked while converting: keep controls at full strength and only grey their text,
+ * instead of fading the whole panel (it looked washed out).
+ */
+.ins-lock:disabled :is(.ins-field .pb-select, .ins-field input:not([type="checkbox"], [type="range"])) {
+  opacity: 1;
+  color: var(--pb-color-text-secondary);
+  background-color: var(--pb-color-card-secondary);
+}
+.ins-lock:disabled .ins-quality output, .ins-lock:disabled .ins-check { color: var(--pb-color-text-secondary); }
+.ins-lock:disabled .pb-segment > button:disabled { opacity: 1; color: var(--pb-color-text-secondary); }
+.ins-lock:disabled .pb-segment > button[aria-pressed="true"]:disabled {
+  border-color: var(--pb-color-control-strong-stroke);
+  background: var(--pb-color-control-fill-pressed);
+  color: var(--pb-color-text-primary);
+}
+.ins-lock:disabled .pb-btn:disabled { opacity: 1; color: var(--pb-color-text-secondary); }
+
+/* ── Run area ── */
+.inspector-footer {
+  padding: var(--pb-space-4) var(--pb-space-5) var(--pb-space-5);
+  flex: none;
+  min-width: 0;
+  border-top: 1px solid var(--pb-color-divider);
+  background: var(--pb-color-layer);
+  container: run-area / inline-size;
+}
+.ins-summary, .ins-run-bar, .ins-progress-text, .ins-job-actions { display: flex; align-items: center; gap: var(--pb-space-3); }
+.ins-summary { flex-wrap: wrap; align-items: baseline; margin-bottom: var(--pb-space-3); font: var(--pb-font-caption); color: var(--pb-color-text-secondary); }
+.ins-summary strong { color: var(--pb-color-text-primary); font: var(--pb-font-code); font-weight: var(--pb-font-weight-strong); }
+.inspector-footer .run-button { flex: 1; }
+.run-button > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ins-run-kbd { margin-inline-start: var(--pb-space-2); }
+.ins-progress-text { justify-content: space-between; margin-bottom: var(--pb-space-3); }
+.ins-progress strong { font: var(--pb-font-body-strong); }
+.ins-progress-text > span { font: var(--pb-font-caption); color: var(--pb-color-text-secondary); font-variant-numeric: tabular-nums; }
+.ins-progress-track { position: relative; overflow: hidden; height: 8px; border-radius: var(--pb-radius-pill); }
+.ins-progress progress { appearance: none; display: block; width: 100%; height: 100%; border: 0; }
+.ins-progress progress::-webkit-progress-bar { background: color-mix(in srgb, var(--pb-color-text-primary) 12%, transparent); }
+.ins-progress progress::-webkit-progress-value { border-radius: var(--pb-radius-pill); background: var(--pb-color-accent); transition: width var(--pb-motion-normal); }
+/* A sheen crosses the finished part while the batch is really moving (not while paused). */
+.ins-progress-track > i { position: absolute; inset: 0 auto 0 0; overflow: hidden; border-radius: inherit; transition: width var(--pb-motion-normal); }
+.ins-progress-track.is-running > i::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+  content: "";
+  animation: pb-sheen 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) { .ins-progress-track > i { display: none; } }
+.ins-job-actions { margin: var(--pb-space-3) 0; flex-wrap: wrap; }
+.ins-job-actions:empty { display: none; }
+.ins-job-actions .pb-btn { padding-inline: var(--pb-space-4); }
+
+/* ── Dialogs (preset editor, confirm) ── */
+.workbench-dialog {
+  padding: 0;
+  background: var(--pb-color-dialog);
+  color: var(--pb-color-text-primary);
+  border: 1px solid var(--pb-color-dialog-stroke);
+  border-radius: var(--pb-radius-dialog);
+  box-shadow: var(--pb-shadow-dialog);
+  font: var(--pb-font-body);
+  max-width: calc(100vw - var(--pb-space-7));
+  max-height: calc(100dvh - var(--pb-space-6));
+  overflow: hidden;
+  margin: auto;
+}
+.workbench-dialog[open] { animation: pb-pop-in var(--pb-motion-normal) both; }
+.workbench-dialog::backdrop { background: var(--pb-color-smoke); }
+.preset-editor { width: 460px; }
+.confirm-dialog { width: 380px; }
+.workbench-dialog[open] { display: flex; flex-direction: column; }
+.dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pb-space-4);
+  padding: var(--pb-space-4) var(--pb-space-4) var(--pb-space-4) var(--pb-space-6);
+  border-bottom: 1px solid var(--pb-color-divider);
+}
+.preset-editor form { display: flex; flex-direction: column; min-height: 0; }
+.editor-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  max-height: min(65dvh, 590px);
+  padding: var(--pb-space-5) var(--pb-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-4);
+}
+.editor-scroll > *, .rule-sections > * { flex-shrink: 0; }
+.ins-tags { display: flex; flex-wrap: wrap; gap: var(--pb-space-1); }
+.ins-tags button {
+  display: grid;
+  place-items: center;
+  width: var(--pb-size-target-min);
+  height: var(--pb-size-target-min);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--pb-radius-control);
+  padding: 0;
+  transition: background-color var(--pb-motion-fast), border-color var(--pb-motion-fast);
+}
+.ins-tags button:hover { background: var(--pb-color-subtle-hover); }
+.ins-tags button[aria-pressed="true"] { border-color: var(--pb-color-text-primary); }
+.ins-tags i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--pb-color-control-strong-stroke); }
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--pb-space-3);
+  padding: var(--pb-space-4) var(--pb-space-5);
+  background: var(--pb-color-dialog-footer);
+  border-top: 1px solid var(--pb-color-divider);
+}
+.dialog-actions .pb-btn { min-width: 64px; }
+/* Keep the destructive action apart from its neighbours. */
+.dialog-delete { margin-inline-end: var(--pb-space-4); }
+.ins-spacer { flex: 1; }
+.confirm-message { margin: var(--pb-space-6); white-space: pre-line; overflow-wrap: anywhere; max-height: 50dvh; overflow-y: auto; }
+.dialog-error { padding: 0 var(--pb-space-6); margin: var(--pb-space-2) 0 var(--pb-space-4); }
+
+/* Too narrow for label + hint: drop the hint (the shortcut is still announced via aria-keyshortcuts). */
+@container run-area (max-width: 340px) {
+  .ins-run-kbd { display: none; }
+}
+@media (max-width: 760px) {
+  .group-card { padding: var(--pb-space-3) var(--pb-space-4); }
+  .ins-panel { padding: var(--pb-space-3) var(--pb-space-4); }
+  .inspector-footer { padding: var(--pb-space-2) var(--pb-space-3) var(--pb-space-3); }
+  .ins-run-kbd { display: none; }
+  .inspector-footer .run-button { padding-inline: var(--pb-space-3); }
+  .ins-field { grid-template-columns: minmax(64px, 30%) minmax(0, 1fr); gap: var(--pb-space-1); }
+  .ins-field-error { padding-inline-start: calc(max(64px, 30%) + var(--pb-space-1)); }
+  .ins-segment > button { padding-inline: var(--pb-space-1); font: var(--pb-font-caption); }
+  .ins-heading { min-height: 40px; padding: var(--pb-space-1) var(--pb-space-4); gap: var(--pb-space-3); }
+  .ins-thumb { width: 28px; height: 28px; flex-basis: 28px; }
+  .ins-alert { margin: var(--pb-space-2) var(--pb-space-4) 0; padding: var(--pb-space-3) var(--pb-space-4); }
+}
+@media (max-height: 500px) {
+  .ins-tabs button { height: var(--pb-size-target-min); }
+  .inspector-footer .run-button { height: var(--pb-size-control); }
+  .dialog-heading { padding-block: var(--pb-space-1); }
+  .ins-job-actions { margin-block: var(--pb-space-2); }
+}

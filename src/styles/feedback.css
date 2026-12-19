@@ -1,0 +1,38 @@
+.workspace-message { display: grid; flex: 1; place-content: center; color: var(--pb-color-text-secondary); }
+
+/* Whole-window drop target while files are dragged over the app. */
+.window-drop { position: fixed; inset: var(--pb-space-2); z-index: 80; pointer-events: none; display: grid; place-items: center;
+  border: 2px dashed var(--pb-color-accent); border-radius: var(--pb-radius-dialog);
+  background: color-mix(in srgb, var(--pb-color-window) 62%, transparent); animation: pb-pop-in var(--pb-motion-normal) both; }
+.window-drop strong { padding: var(--pb-space-5) var(--pb-space-7); border: 1px solid var(--pb-color-accent); border-radius: var(--pb-radius-pill);
+  background: var(--pb-color-flyout); box-shadow: var(--pb-shadow-flyout); font: var(--pb-font-title); }
+
+/* Toast above the status bar: status icon + 3px status stripe on the leading edge. */
+.app-notice { --notice-tone: var(--pb-color-caution);
+  position: fixed; z-index: 81; inset-inline-start: var(--pb-space-5); bottom: calc(var(--pb-space-7) + var(--pb-space-4)); /* clears the 24px status bar */ max-width: min(420px, 90vw);
+  display: flex; align-items: flex-start; gap: var(--pb-space-3);
+  padding: var(--pb-space-2) var(--pb-space-2) var(--pb-space-2) var(--pb-space-4);
+  border: 1px solid var(--pb-color-flyout-stroke); border-inline-start: 3px solid var(--notice-tone); border-radius: var(--pb-radius-overlay);
+  background: var(--pb-color-flyout); color: var(--pb-color-text-primary); box-shadow: var(--pb-shadow-flyout);
+  animation: pb-pop-in var(--pb-motion-normal) both; }
+.app-notice.is-info { --notice-tone: var(--pb-color-accent); }
+.app-notice.is-error { --notice-tone: var(--pb-color-critical); }
+.app-notice > svg { margin-block: var(--pb-space-1); color: var(--notice-tone); }
+.app-notice.is-info > svg { color: var(--pb-color-accent-text); }
+.app-notice span { flex: 1; min-width: 0; padding-block: var(--pb-space-1); overflow-wrap: anywhere; user-select: text; }
+.app-notice button { flex: none; margin-block: -2px; }
+/* Keep the length in step with LEAVE_MS in AppNotice.tsx. */
+.app-notice.is-leaving { pointer-events: none; animation: pb-notice-out 180ms ease-in both; }
+@keyframes pb-notice-out { to { opacity: 0; transform: translateY(8px); } }
+
+/* Persistent read-only banner under the command bar. */
+.storage-notice { flex: none; display: flex; align-items: center; gap: var(--pb-space-4); min-height: var(--pb-size-control);
+  padding: var(--pb-space-1) var(--pb-space-2) var(--pb-space-1) var(--pb-space-5);
+  border-bottom: 1px solid var(--pb-color-divider); border-inline-start: 3px solid var(--pb-color-caution);
+  background: var(--pb-color-caution-bg); color: var(--pb-color-text-primary); font: var(--pb-font-caption); }
+.storage-notice > svg { flex: none; color: var(--pb-color-caution); }
+.storage-notice span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.storage-notice button { flex: none; }
+.storage-notice .pb-icon-btn:hover:enabled { background: color-mix(in srgb, var(--pb-color-caution) 14%, transparent); }
+
+.wb-estimate-error { color: var(--pb-color-critical); white-space: nowrap; }

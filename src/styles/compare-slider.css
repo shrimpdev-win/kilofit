@@ -1,0 +1,109 @@
+.comparison-viewport {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  /* Transparency checkerboard; both squares are theme tokens (the dark pair has enough contrast not to look smudged). */
+  background-color: var(--pb-color-canvas-a);
+  background-image: repeating-conic-gradient(var(--pb-color-canvas-b) 0 25%, transparent 0 50%);
+  background-size: 20px 20px;
+}
+.comparison-viewport[data-pannable="true"] { cursor: grab; }
+.comparison-viewport[data-pannable="true"]:active { cursor: grabbing; }
+.comparison-viewport:focus-visible { outline-offset: -3px; }
+.comparison-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.comparison-layer img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  max-width: none;
+  max-height: none;
+  transition: filter var(--pb-motion-normal);
+}
+/* The queue thumbnail stretched to the final box while the real preview is prepared: blurred = "not ready yet". */
+.comparison-layer img.is-placeholder { filter: blur(6px) saturate(.9); }
+
+/* Labels drawn over the photo: dark glass, opaque enough to read on a white image without the blur. */
+.comparison-badge,
+.comparison-notice span {
+  color: var(--pb-color-glass-fg);
+  background: var(--pb-color-glass);
+  border: 1px solid var(--pb-color-glass-stroke);
+  border-radius: var(--pb-radius-control);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.comparison-badge {
+  position: absolute;
+  top: var(--pb-space-4);
+  z-index: 1;
+  padding: var(--pb-space-1) var(--pb-space-4);
+  font: var(--pb-font-body-strong);
+}
+.comparison-original { left: var(--pb-space-4); }
+.comparison-result { right: var(--pb-space-4); }
+.comparison-notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.comparison-notice span {
+  max-width: calc(100% - 32px);
+  padding: var(--pb-space-3) var(--pb-space-5);
+  text-align: center;
+  animation: pb-pop-in var(--pb-motion-normal) both;
+}
+.comparison-divider {
+  position: absolute;
+  inset-block: 0;
+  width: 36px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+}
+/* 2px line with a dark outline and soft shadow so it stays visible on white plates and paper. */
+.comparison-divider::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: var(--pb-color-grip-bg);
+  box-shadow: 0 0 0 1px var(--pb-color-grip-stroke), 0 0 6px var(--pb-color-grip-shadow);
+}
+.comparison-grip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pb-space-1);
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--pb-color-grip-stroke);
+  border-radius: 50%;
+  background: var(--pb-color-grip-bg);
+  color: var(--pb-color-grip-fg);
+  box-shadow: 0 1px 6px var(--pb-color-grip-shadow);
+  transition: transform var(--pb-motion-fast), box-shadow var(--pb-motion-fast);
+}
+.comparison-divider:hover .comparison-grip { transform: scale(1.06); }
+.comparison-divider:active .comparison-grip { box-shadow: 0 0 0 4px color-mix(in srgb, var(--pb-color-accent) 55%, transparent), 0 1px 6px var(--pb-color-grip-shadow); }
+.comparison-divider:focus-visible { outline: none; }
+.comparison-divider:focus-visible .comparison-grip {
+  outline: 3px solid var(--pb-color-focus-outer);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--pb-color-grip-bg);
+}
+@media (forced-colors: active) {
+  .comparison-divider::before { background: ButtonText; forced-color-adjust: none; }
+  .comparison-divider:focus-visible .comparison-grip { outline-color: Highlight; }
+}

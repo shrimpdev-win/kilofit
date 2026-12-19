@@ -1,0 +1,336 @@
+/*
+ * Shared controls (one set of buttons, segments, menus, field errors, kbd and overlines).
+ * Area sheets (app.css, inspector.css, compare-*.css) add layout only; they should not restyle these.
+ * Selectors stay at one or two classes so an area sheet can still place a control without !important.
+ */
+
+/* Buttons ------------------------------------------------------------------ */
+.pb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pb-space-3);
+  min-width: 0;
+  height: var(--pb-size-control);
+  padding: 0 var(--pb-space-5);
+  border: 1px solid var(--pb-color-control-stroke);
+  border-radius: var(--pb-radius-control);
+  background: var(--pb-color-control-fill);
+  box-shadow: var(--pb-shadow-control);
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color var(--pb-motion-fast), border-color var(--pb-motion-fast),
+    color var(--pb-motion-fast), box-shadow var(--pb-motion-fast), transform var(--pb-motion-fast);
+}
+.pb-btn:hover:enabled { background: var(--pb-color-control-fill-hover); }
+.pb-btn:active:enabled { background: var(--pb-color-control-fill-pressed); box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pb-btn:active:enabled, .pb-icon-btn:active:enabled { transform: scale(.975); }
+}
+.pb-btn:disabled { opacity: var(--pb-opacity-disabled); box-shadow: none; }
+.pb-btn > svg { flex: none; }
+
+.pb-btn--accent {
+  border-color: var(--pb-color-accent-stroke);
+  background: var(--pb-color-accent);
+  color: var(--pb-color-on-accent);
+  font-weight: var(--pb-font-weight-strong);
+}
+.pb-btn--accent:hover:enabled { background: var(--pb-color-accent-hover); }
+.pb-btn--accent:active:enabled { background: var(--pb-color-accent); }
+/* A pale accent still reads as pressable, so a disabled accent button turns neutral instead of fading. */
+.pb-btn--accent:disabled {
+  opacity: 1;
+  border-color: var(--pb-color-control-stroke);
+  background: var(--pb-color-control-fill);
+  color: var(--pb-color-text-disabled);
+}
+
+/* Secondary action next to a primary one: accent-coloured text on a pale accent fill. */
+.pb-btn--tint {
+  border-color: color-mix(in srgb, var(--pb-color-accent) 28%, transparent);
+  background: var(--pb-color-accent-tint);
+  box-shadow: none;
+  color: var(--pb-color-accent-text);
+  font-weight: var(--pb-font-weight-strong);
+}
+.pb-btn--tint:hover:enabled { border-color: color-mix(in srgb, var(--pb-color-accent) 55%, transparent); background: var(--pb-color-accent-tint); }
+
+.pb-btn--subtle { border-color: transparent; background: transparent; box-shadow: none; }
+.pb-btn--subtle:hover:enabled { background: var(--pb-color-subtle-hover); }
+.pb-btn--subtle:active:enabled { background: var(--pb-color-control-fill-pressed); }
+
+.pb-btn--danger {
+  border-color: color-mix(in srgb, var(--pb-color-critical) 45%, var(--pb-color-control-stroke));
+  color: var(--pb-color-critical);
+}
+.pb-btn--danger:hover:enabled { background: color-mix(in srgb, var(--pb-color-critical) 8%, var(--pb-color-control-fill)); }
+.pb-btn--danger:active:enabled { background: color-mix(in srgb, var(--pb-color-critical) 14%, var(--pb-color-control-fill)); }
+
+.pb-btn--danger-solid {
+  border-color: var(--pb-color-critical);
+  background: var(--pb-color-critical);
+  color: var(--pb-color-on-critical);
+  font-weight: var(--pb-font-weight-strong);
+}
+/* Mixing toward the text colour darkens in light themes and lightens in dark ones. */
+.pb-btn--danger-solid:hover:enabled { background: color-mix(in srgb, var(--pb-color-critical) 88%, var(--pb-color-text-primary)); }
+.pb-btn--danger-solid:active:enabled { background: color-mix(in srgb, var(--pb-color-critical) 78%, var(--pb-color-text-primary)); }
+
+.pb-btn--large { height: var(--pb-size-control-large); }
+
+/* Icon-only buttons: always give them aria-label (and title for a tooltip). */
+.pb-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--pb-size-control);
+  height: var(--pb-size-control);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--pb-radius-control);
+  background: transparent;
+  color: var(--pb-color-text-secondary);
+  transition: background-color var(--pb-motion-fast), color var(--pb-motion-fast), transform var(--pb-motion-fast);
+}
+.pb-icon-btn:hover:enabled { background: var(--pb-color-subtle-hover); color: var(--pb-color-text-primary); }
+.pb-icon-btn:active:enabled { background: var(--pb-color-control-fill-pressed); }
+.pb-icon-btn > svg { width: 16px; height: 16px; }
+.pb-icon-btn--sm { width: var(--pb-size-target-min); height: var(--pb-size-target-min); }
+
+/* Segmented choice: a groove holding buttons with aria-pressed; the chosen one is raised. */
+.pb-segment {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 1px;
+  min-width: 0;
+  height: var(--pb-size-control);
+  padding: 1px;
+  border: 1px solid var(--pb-color-control-stroke);
+  border-radius: var(--pb-radius-control);
+  background: var(--pb-color-track);
+}
+.pb-segment > button {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 var(--pb-space-4);
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: calc(var(--pb-radius-control) - 2px);
+  background: transparent;
+  box-shadow: none;
+  color: var(--pb-color-text-secondary);
+  font: var(--pb-font-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: background-color var(--pb-motion-fast), border-color var(--pb-motion-fast), color var(--pb-motion-fast);
+}
+.pb-segment > button:hover:enabled { background: var(--pb-color-subtle-hover); color: var(--pb-color-text-primary); }
+.pb-segment > button[aria-pressed="true"], .pb-segment > button[aria-pressed="true"]:hover:enabled {
+  border-color: color-mix(in srgb, var(--pb-color-accent) 45%, transparent);
+  background: var(--pb-color-segment-selected);
+  box-shadow: var(--pb-shadow-control);
+  color: var(--pb-color-accent-text);
+  font-weight: var(--pb-font-weight-strong);
+}
+.pb-segment > button:focus-visible { outline-offset: 0; z-index: 1; }
+
+/* Fields ------------------------------------------------------------------- */
+/* Select.tsx: a button with the chosen option, and its list. Area sheets only size the button. */
+.pb-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pb-space-3);
+  min-width: 0;
+  height: var(--pb-size-control);
+  padding: 0 var(--pb-space-3) 0 var(--pb-space-4);
+  border: 1px solid var(--pb-color-control-stroke);
+  border-radius: var(--pb-radius-control);
+  background: var(--pb-color-control-fill);
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  text-align: start;
+  transition: border-color var(--pb-motion-fast), background-color var(--pb-motion-fast);
+}
+.pb-select:hover:enabled { background: var(--pb-color-control-fill-hover); }
+.pb-select[aria-expanded="true"] { border-color: var(--pb-color-accent); }
+.pb-select:disabled { opacity: 1; color: var(--pb-color-text-disabled); }
+.pb-select-value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-select-arrow { display: inline-flex; flex: none; color: var(--pb-color-text-secondary); transition: transform var(--pb-motion-fast); }
+.pb-select:disabled .pb-select-arrow { color: inherit; }
+.pb-select[aria-expanded="true"] .pb-select-arrow { transform: rotate(180deg); }
+
+/* Popover in the top layer; Select.tsx sets its position and size limits. */
+.pb-select-list {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: var(--pb-space-2);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--pb-color-flyout-stroke);
+  border-radius: var(--pb-radius-overlay);
+  background: var(--pb-color-flyout);
+  box-shadow: var(--pb-shadow-flyout), var(--pb-shadow-control);
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  animation: pb-select-in var(--pb-motion-fast) both;
+}
+.pb-select-list[data-side="top"] { --pb-select-from: 4px; }
+@keyframes pb-select-in {
+  from { opacity: 0; transform: translateY(var(--pb-select-from, -4px)); }
+  to { opacity: 1; transform: none; }
+}
+.pb-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pb-space-6);
+  min-height: 30px;
+  padding: var(--pb-space-2) var(--pb-space-4);
+  border-radius: var(--pb-radius-control);
+}
+.pb-select-option + .pb-select-option { margin-top: var(--pb-space-1); }
+.pb-select-option > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pb-select-option[data-active] { background: var(--pb-color-subtle-hover); }
+.pb-select-option[aria-selected="true"] { background: var(--pb-color-accent-tint); color: var(--pb-color-accent-text); font-weight: var(--pb-font-weight-strong); }
+.pb-select-option[aria-selected="true"][data-active] { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pb-color-accent) 45%, transparent); }
+
+input[type="checkbox"] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+  border: 1px solid var(--pb-color-control-strong-stroke);
+  border-radius: var(--pb-radius-small);
+  background: var(--pb-color-input-fill);
+  transition: background-color var(--pb-motion-fast), border-color var(--pb-motion-fast);
+}
+input[type="checkbox"]::before {
+  width: 10px;
+  height: 10px;
+  background: var(--pb-color-on-accent);
+  clip-path: polygon(12% 48%, 0 61%, 39% 96%, 100% 22%, 87% 9%, 38% 70%);
+  content: "";
+  transform: scale(0);
+  transition: transform var(--pb-motion-fast);
+}
+input[type="checkbox"]:hover:enabled { border-color: var(--pb-color-accent); }
+input[type="checkbox"]:is(:checked, :indeterminate) { border-color: var(--pb-color-accent); background: var(--pb-color-accent); }
+input[type="checkbox"]:is(:checked, :indeterminate)::before { transform: none; }
+input[type="checkbox"]:indeterminate::before { clip-path: inset(40% 5%); }
+input[type="checkbox"]:disabled { opacity: var(--pb-opacity-disabled); }
+
+/* --fill (0..1) is the value's position; the thumb is 14px wide, so the fill ends under its centre. */
+.pb-range {
+  appearance: none;
+  height: var(--pb-size-target-min);
+  margin: 0;
+  background: transparent;
+}
+.pb-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--pb-radius-pill);
+  background:
+    linear-gradient(var(--pb-color-accent) 0 0) 0 0 / calc(7px + var(--fill, 0) * (100% - 14px)) 100% no-repeat,
+    color-mix(in srgb, var(--pb-color-text-primary) 18%, transparent);
+}
+.pb-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 3px solid var(--pb-color-card);
+  border-radius: 50%;
+  background: var(--pb-color-accent);
+  box-shadow: 0 0 0 1px var(--pb-color-control-strong-stroke), var(--pb-shadow-control);
+  transition: transform var(--pb-motion-fast);
+}
+.pb-range:hover:enabled::-webkit-slider-thumb { transform: scale(1.12); }
+.pb-range:focus-visible { border-radius: var(--pb-radius-small); }
+.pb-range:disabled { opacity: var(--pb-opacity-disabled); }
+
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--pb-color-control-stroke); border-radius: 3px; }
+
+/* Menus and flyouts. */
+.pb-menu {
+  display: grid;
+  gap: var(--pb-space-1);
+  padding: var(--pb-space-2);
+  border: 1px solid var(--pb-color-flyout-stroke);
+  border-radius: var(--pb-radius-overlay);
+  background: var(--pb-color-flyout);
+  box-shadow: var(--pb-shadow-flyout);
+  animation: pb-pop-in var(--pb-motion-normal) both;
+}
+.pb-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--pb-space-4);
+  min-height: var(--pb-size-control);
+  padding: 0 var(--pb-space-4);
+  border: 0;
+  border-radius: var(--pb-radius-control);
+  background: transparent;
+  color: var(--pb-color-text-primary);
+  font: var(--pb-font-body);
+  text-align: start;
+  white-space: nowrap;
+  transition: background-color var(--pb-motion-fast);
+}
+.pb-menu-item:hover:enabled, .pb-menu-item:focus-visible { background: var(--pb-color-subtle-hover); }
+.pb-menu-item[aria-checked="true"] { font-weight: var(--pb-font-weight-strong); }
+
+/* Field errors: render directly under the field and point the input at it with aria-describedby. */
+.pb-field-error {
+  margin: var(--pb-space-1) 0 0;
+  color: var(--pb-color-critical);
+  font: var(--pb-font-caption);
+}
+input[aria-invalid="true"], .pb-select[aria-invalid="true"], textarea[aria-invalid="true"] {
+  border-color: var(--pb-color-critical);
+  box-shadow: 0 0 0 1px var(--pb-color-critical);
+}
+
+/* Keyboard hints. */
+.pb-kbd {
+  display: inline-block;
+  padding: 0 var(--pb-space-2);
+  border: 1px solid var(--pb-color-divider);
+  border-radius: var(--pb-radius-small);
+  color: var(--pb-color-text-secondary);
+  font: var(--pb-font-caption);
+  font-family: var(--pb-font-family-code);
+  white-space: nowrap;
+}
+.pb-btn .pb-kbd { border-color: currentColor; color: inherit; opacity: .7; }
+/* On an accent fill a faded hint drops below 4.5:1 (axe); keep the text solid and soften only the box. */
+.pb-btn--accent .pb-kbd { opacity: 1; border-color: color-mix(in srgb, currentColor 55%, transparent); }
+
+/* Section labels. */
+.pb-overline {
+  margin: 0;
+  color: var(--pb-color-text-secondary);
+  font: var(--pb-font-overline);
+  letter-spacing: var(--pb-letter-spacing-overline);
+}
+
+@media (forced-colors: active) {
+  .pb-btn, .pb-icon-btn, .pb-segment > button { border-color: ButtonText; }
+  .pb-segment > button[aria-pressed="true"] { border-color: Highlight; }
+  .pb-btn--accent:disabled { color: GrayText; }
+  .pb-select { border-color: ButtonText; }
+  .pb-select:disabled { border-color: GrayText; color: GrayText; }
+  .pb-select-option[aria-selected="true"] { outline: 0; }
+  .pb-select-option[data-active] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  input[type="checkbox"], .pb-range { appearance: auto; }
+  input[type="checkbox"]::before { display: none; }
+}

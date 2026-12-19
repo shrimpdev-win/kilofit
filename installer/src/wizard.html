@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KiloFit Setup</title>
+  <link rel="icon" href="app-mark.png">
+  <link rel="stylesheet" href="wizard.css">
+  <script defer src="wizard.js"></script>
+</head>
+<body data-mood="ready" data-screen="start">
+  <section id="stage" data-drag aria-label="KiloFit">
+    <div id="backdrop" aria-hidden="true">
+      <div class="aurora cobalt"></div>
+      <div class="aurora cyan"></div>
+      <div class="grid"></div>
+    </div>
+    <svg class="ruler" viewBox="0 0 420 9" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <pattern id="ticks" width="50" height="9" x="10" patternUnits="userSpaceOnUse">
+          <path d="M.5 0v9M10.5 5v4M20.5 5v4M30.5 5v4M40.5 5v4"/>
+        </pattern>
+      </defs>
+      <rect width="420" height="9" fill="url(#ticks)"/>
+    </svg>
+
+    <header data-drag>
+      <div id="languages" role="group" aria-label="Language">
+        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" lang="ko" aria-label="한국어" aria-pressed="false">한</button>
+        <button type="button" lang="ja" aria-label="日本語" aria-pressed="false">日</button>
+        <button type="button" lang="zh" aria-label="简体中文" aria-pressed="false">中</button>
+      </div>
+      <button type="button" id="close" class="glass icon-circle" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div id="press" aria-hidden="true">
+      <!-- 420x110 scene, core at 210,55. Cards rest where a still frame should show them. -->
+      <svg id="scene" viewBox="0 0 420 110" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="picture" x2="1" y2="1">
+            <stop class="pic-a"/>
+            <stop class="pic-b" offset="1"/>
+          </linearGradient>
+          <linearGradient id="railIn">
+            <stop class="rail-stop" stop-opacity="0"/>
+            <stop class="rail-stop" offset="1" stop-opacity=".7"/>
+          </linearGradient>
+          <linearGradient id="railOut">
+            <stop class="rail-done" stop-opacity=".7"/>
+            <stop class="rail-done" offset="1" stop-opacity="0"/>
+          </linearGradient>
+          <g id="big">
+            <rect class="sheet" x="-33" y="-29" width="66" height="58" rx="8"/>
+            <rect x="-28" y="-24" width="56" height="33" rx="4.5" fill="url(#picture)"/>
+            <circle class="sun" cx="15" cy="-15" r="4"/>
+            <path class="hills" d="M-28 4-13-10-1 1 8-6 28 7v-2.5a4.5 4.5 0 0 1-4.5 4.500h-47A4.5 4.500 0 0 1-28 4.500Z"/>
+          </g>
+          <g id="small">
+            <rect class="sheet fit" x="-25" y="-21" width="50" height="42" rx="7"/>
+            <rect x="-20.500" y="-16.500" width="41" height="20" rx="3.500" fill="url(#picture)"/>
+            <circle class="sun" cx="11" cy="-10.500" r="2.800"/>
+            <path class="hills" d="M-20.500 1-10-8-1 0 6-5 20.500 2.500V0A3.500 3.500 0 0 1 17 3.500h-34A3.500 3.500 0 0 1-20.500 0Z"/>
+          </g>
+        </defs>
+
+        <rect class="rail" x="0" y="54.250" width="160" height="1.500" fill="url(#railIn)"/>
+        <rect class="rail" x="260" y="54.250" width="160" height="1.500" fill="url(#railOut)"/>
+
+        <g class="in-card i1"><use href="#big"/><circle class="dot jpeg" cx="-24" cy="19.500" r="3.200"/><text x="-17" y="22.800">4.8 MB</text></g>
+        <g class="in-card i2"><use href="#big"/><circle class="dot png" cx="-24" cy="19.500" r="3.200"/><text x="-17" y="22.800">7.2 MB</text></g>
+        <g class="in-card i3"><use href="#big"/><circle class="dot webp" cx="-24" cy="19.500" r="3.200"/><text x="-17" y="22.800">3.1 MB</text></g>
+
+        <g class="out-card o1"><use href="#small"/><path class="tick" d="m-20.500 12.500 2.600 2.600 4.700-5"/><text x="-9.500" y="15.600">380 KB</text></g>
+        <g class="out-card o2"><use href="#small"/><path class="tick" d="m-20.500 12.500 2.600 2.600 4.700-5"/><text x="-9.500" y="15.600">498 KB</text></g>
+        <g class="out-card o3"><use href="#small"/><path class="tick" d="m-20.500 12.500 2.600 2.600 4.700-5"/><text x="-9.500" y="15.600">240 KB</text></g>
+
+        <circle class="pulse" cx="210" cy="55" r="46"/>
+        <circle class="pulse late" cx="210" cy="55" r="46"/>
+        <circle class="ring" cx="210" cy="55" r="50"/>
+        <g class="caliper">
+          <path class="jaw tl" d="M161 22v-9a7 7 0 0 1 7-7h9"/>
+          <path class="jaw tr" d="M243 6h9a7 7 0 0 1 7 7v9"/>
+          <path class="jaw br" d="M259 88v9a7 7 0 0 1-7 7h-9"/>
+          <path class="jaw bl" d="M177 104h-9a7 7 0 0 1-7-7v-9"/>
+        </g>
+      </svg>
+
+      <div id="core">
+        <div class="glow"></div>
+        <div class="mark">
+          <img src="app-mark.png" width="64" height="64" alt="">
+          <span class="beam"></span>
+        </div>
+        <span class="badge ok-badge"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></span>
+        <span class="badge err-badge"><svg viewBox="0 0 24 24"><path d="M12 6v7.500m0 4v.3"/></svg></span>
+      </div>
+    </div>
+
+    <div class="hud" data-drag>
+      <span class="chip glass"><span class="lamp" aria-hidden="true"></span><span id="hudStatus"></span></span>
+      <span class="hud-right">
+        <span class="chip glass specs" data-i18n="hudSpecs"></span>
+        <button type="button" id="motion" class="glass icon-circle" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause-glyph" d="M8 6v12m8-12v12"/>
+            <path class="play-glyph" d="M7 5l11 7-11 7Z"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+  </section>
+
+  <main hidden>
+    <section id="start" class="panel" aria-labelledby="appName">
+      <div class="head-block">
+        <div class="nameplate">
+          <h1 id="appName" data-i18n="appName"></h1>
+          <span id="version" class="pill" dir="ltr"></span>
+        </div>
+        <p class="subtitle" data-i18n="subtitle"></p>
+        <p id="upgradeBanner" class="upgrade-banner" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8.300-7 9.500C8 19.300 5 15.500 5 11V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span data-i18n="upgradeKeep"></span>
+        </p>
+      </div>
+
+      <div class="choices">
+        <button type="button" id="desktop" class="option" role="switch" aria-checked="false">
+          <span class="opt-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.500"/><path d="M12 17v3m-4 0h8"/></svg>
+          </span>
+          <span class="opt-label" data-i18n="desktop"></span>
+          <span class="track" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="autoLaunch" class="option" role="switch" aria-checked="true">
+          <span class="opt-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 5.500v13l11-6.500-11-6.500Z"/></svg>
+          </span>
+          <span class="opt-label" data-i18n="autoLaunch"></span>
+          <span class="track" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <label id="location" class="path-row">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18V6a2 2 0 0 1 2-2h5l2.500 3H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18"/></svg>
+        <input id="path" dir="ltr" readonly spellcheck="false">
+      </label>
+
+      <div class="cta">
+        <button type="button" class="primary" id="install">
+          <span id="installLabel"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+        </button>
+        <button type="button" class="quiet" id="noticesButton" data-i18n="notices"></button>
+      </div>
+    </section>
+
+    <section id="progress" class="panel center" hidden>
+      <p class="kicker" id="step"></p>
+      <h1 id="stageTitle" tabindex="-1" role="status" aria-live="polite"></h1>
+      <div id="bar" role="progressbar" aria-labelledby="stageTitle" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1">
+        <span></span><span></span><span></span>
+      </div>
+      <div class="steps" aria-hidden="true">
+        <span data-i18n="check"></span>
+        <span data-i18n="setup"></span>
+        <span data-i18n="finish"></span>
+      </div>
+    </section>
+
+    <section id="done" class="panel center" hidden aria-labelledby="finishTitle">
+      <h1 id="finishTitle"></h1>
+      <p id="finishBody" role="status"></p>
+      <div class="cta full">
+        <button type="button" id="launch" class="primary" data-i18n="launch"></button>
+        <button type="button" class="quiet" id="exit" data-i18n="close"></button>
+      </div>
+    </section>
+
+    <section id="error" class="panel center" hidden aria-labelledby="errorTitle">
+      <h1 id="errorTitle" data-i18n="errorTitle"></h1>
+      <p id="reason" role="alert"></p>
+      <div class="cta full">
+        <button type="button" id="retry" class="primary"></button>
+        <button type="button" class="quiet" id="cancel" data-i18n="close"></button>
+      </div>
+    </section>
+
+    <section id="legal" class="panel" hidden aria-labelledby="legalTitle">
+      <h1 id="legalTitle" data-i18n="noticesHeading"></h1>
+      <pre id="terms" tabindex="0" aria-labelledby="legalTitle"></pre>
+      <button type="button" class="primary" id="back" data-i18n="back"></button>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KiloFit",
+  "version": "0.2.0",
+  "identifier": "win.shrimpdev.kilofit",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1435",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "딱맞춤 · KiloFit",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 640,
+        "minHeight": 400,
+        "decorations": false,
+        "center": true,
+        "backgroundColor": "#151922",
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: http://imgbatch.localhost https://imgbatch.localhost; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "publisher": "shrimpdev",
+    "copyright": "Copyright © 2026 shrimpdev",
+    "license": "GPL-3.0-only",
+    "licenseFile": "../LICENSE",
+    "homepage": "https://shrimpdev.win/en/programs/kilofit/",
+    "category": "Utility",
+    "shortDescription": "로컬 초고속 이미지 용량·해상도 일괄 변경기",
+    "longDescription": "딱맞춤(KiloFit)은 외부 서버 업로드 없이 로컬에서 수백 장의 이미지 해상도와 용량(목표 KB)을 초고속 일괄 최적화하는 Windows 데스크톱 유틸리티입니다.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "uninstallerIcon": "icons/icon.ico",
+        "sidebarImage": "windows/installer-sidebar.bmp",
+        "headerImage": "windows/installer-header.bmp",
+        "uninstallerHeaderImage": "windows/installer-header.bmp",
+        "installerHooks": "windows/installer-hooks.nsh",
+        "languages": ["English", "Korean", "Japanese", "SimpChinese"],
+        "displayLanguageSelector": false,
+        "installMode": "currentUser"
+      },
+      "wix": {
+        "language": ["ko-KR", "en-US", "ja-JP", "zh-CN"],
+        "bannerPath": "windows/wix-banner.bmp",
+        "dialogImagePath": "windows/wix-dialog.bmp"
+      }
+    }
+  }
+}

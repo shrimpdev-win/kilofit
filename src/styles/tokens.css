@@ -1,0 +1,663 @@
+/*
+ * KiloFit (딱맞춤) design tokens — dense Windows desktop UI.
+ *
+ * Density: 12px UI text, 28px controls, 34px rows, 6px control radius, hairline borders.
+ * Layers: this file defines every token; base.css (reset, focus, motion keyframes),
+ * controls.css (shared .pb-* controls) and the per-area sheets only consume them.
+ *
+ * Theme switch: <html data-theme="light|dark" data-palette="cobalt|terracotta|emerald|violet|obsidian">
+ * (set by src/appearance.ts before the first paint). The palette blocks at the end override the
+ * neutral light/dark values; tokens a palette does not override fall back to the neutral block.
+ *
+ * Every text/background pair used by the UI reaches 4.5:1 in both themes
+ * (disabled text is exempt, as in WCAG 1.4.3).
+ */
+
+/* First paint only: before appearance.ts sets data-theme, follow the OS so a dark system
+   does not flash white. The full dark palette lives in the explicit dark block below. */
+@media (prefers-color-scheme: dark) {
+  html:root:not([data-theme]) {
+    color-scheme: dark;
+    --pb-color-window: #151922;
+    --pb-color-text-primary: #F1F5F9;
+    background-color: var(--pb-color-window);
+  }
+}
+
+/* Theme-independent tokens. */
+:root {
+  /* Type */
+  --pb-font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Malgun Gothic', 'Yu Gothic UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --pb-font-family-code: 'Cascadia Mono', 'Cascadia Code', Consolas, 'Malgun Gothic', monospace;
+  --pb-font-weight-regular: 400;
+  --pb-font-weight-strong: 600;
+
+  --pb-font-size-caption: 11px;
+  --pb-line-height-caption: 14px;
+  --pb-font-size-body: 12px;
+  --pb-line-height-body: 16px;
+  --pb-font-size-subtitle: 14px;
+  --pb-line-height-subtitle: 20px;
+  --pb-font-size-title: 16px;
+  --pb-line-height-title: 22px;
+  --pb-font-size-display: 20px;
+  --pb-line-height-display: 28px;
+  --pb-font-size-overline: 11px;
+  --pb-line-height-overline: 16px;
+  --pb-letter-spacing-overline: .04em;
+  /* Table numbers and paths share one code size (.wb-mono uses it too). */
+  --pb-font-size-code: 11px;
+  --pb-line-height-code: 18px;
+
+  /* `font` shorthands: font: var(--pb-font-body); */
+  --pb-font-caption: var(--pb-font-weight-regular) var(--pb-font-size-caption)/var(--pb-line-height-caption) var(--pb-font-family);
+  --pb-font-body: var(--pb-font-weight-regular) var(--pb-font-size-body)/var(--pb-line-height-body) var(--pb-font-family);
+  --pb-font-body-strong: var(--pb-font-weight-strong) var(--pb-font-size-body)/var(--pb-line-height-body) var(--pb-font-family);
+  /* Dialog titles. */
+  --pb-font-subtitle: var(--pb-font-weight-strong) var(--pb-font-size-subtitle)/var(--pb-line-height-subtitle) var(--pb-font-family);
+  /* Reading-pane heading; there are no hero headings in v2. */
+  --pb-font-title: var(--pb-font-weight-strong) var(--pb-font-size-title)/var(--pb-line-height-title) var(--pb-font-family);
+  --pb-font-code: var(--pb-font-weight-regular) var(--pb-font-size-code)/var(--pb-line-height-code) var(--pb-font-family-code);
+  /* Empty-state and other one-off large headings. */
+  --pb-font-display: var(--pb-font-weight-strong) var(--pb-font-size-display)/var(--pb-line-height-display) var(--pb-font-family);
+  /* Small section labels above groups (sidebar, inspector sections). */
+  --pb-font-overline: var(--pb-font-weight-strong) var(--pb-font-size-overline)/var(--pb-line-height-overline) var(--pb-font-family);
+
+  /* Shape */
+  --pb-radius-small: 4px; /* tags, kbd, checkboxes, thumbnails */
+  --pb-radius-control: 6px; /* buttons, inputs, rows, menu items */
+  --pb-radius-overlay: 8px; /* menus, toasts, cards */
+  --pb-radius-dialog: 10px; /* dialogs, drop area */
+  --pb-radius-pill: 99px;
+
+  /* Size */
+  --pb-size-target-min: 24px; /* WCAG 2.5.8 minimum pointer target */
+  --pb-size-control: 28px;
+  --pb-size-control-large: 32px;
+  --pb-size-titlebar: 38px;
+
+  /* Space (4px grid with 2px and 6px half steps) */
+  --pb-space-1: 2px;
+  --pb-space-2: 4px;
+  --pb-space-3: 6px;
+  --pb-space-4: 8px;
+  --pb-space-5: 12px;
+  --pb-space-6: 16px;
+  --pb-space-7: 24px;
+
+  /* State */
+  --pb-opacity-disabled: .45;
+
+  /* Motion (short: desktop UI never waits on an animation; off under prefers-reduced-motion) */
+  --pb-motion-fast: 120ms cubic-bezier(.2, 0, 0, 1);
+  --pb-motion-normal: 200ms cubic-bezier(.2, 0, 0, 1);
+}
+
+/* Light theme (default). */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --pb-color-window: #F3F3F3; /* title bar, nav pane, status bar */
+  --pb-color-layer: #F9F9F9; /* command bar */
+  --pb-color-card: #FFFFFF; /* table, inputs, boxes */
+  --pb-color-card-secondary: #FAFAFA; /* reading pane */
+  --pb-color-card-stroke: #EBEBEB;
+  --pb-color-divider: #E5E5E5;
+  --pb-color-header: #FFFFFF; /* table header row */
+
+  /* Selection and subtle fills */
+  --pb-color-nav-selected: #E0E0E0;
+  --pb-color-list-selected: #F0F0F0;
+  --pb-color-row-hover: #F0F0F0;
+  --pb-color-row-selected: #CCE4F7;
+  --pb-color-row-selected-stroke: #99C9EF;
+  --pb-color-subtle-hover: rgba(0, 0, 0, 0.055);
+
+  /* Controls (buttons, selects) */
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F6F6F6;
+  --pb-color-control-fill-pressed: #F0F0F0;
+  --pb-color-control-stroke: #E0E0E0;
+  --pb-color-control-strong-stroke: #8A8A8A;
+
+  /* Text inputs */
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #E0E0E0;
+
+  /* Text */
+  --pb-color-text-primary: #1A1A1A;
+  --pb-color-text-secondary: #5D5D5D;
+  --pb-color-text-disabled: rgba(0, 0, 0, 0.3614);
+
+  /* Accent */
+  --pb-color-accent: #005FB8;
+  --pb-color-accent-hover: #1A6FBF;
+  --pb-color-accent-stroke: rgba(0, 0, 0, 0.1);
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #003E92;
+  --pb-color-accent-tint: #E6F0FA;
+
+  /* Status: foreground (icons, critical text) and background */
+  --pb-color-success: #0F7B0F;
+  --pb-color-caution: #9D5D00;
+  --pb-color-caution-bg: #FFF4CE;
+  --pb-color-critical: #C42B1C;
+  --pb-color-on-critical: #FFFFFF; /* >= 5.6:1 on every light critical */
+  --pb-color-status: #EBEBEB; /* status bar */
+
+  /* Window caption close button (Windows standard red in both themes) */
+  --pb-color-caption-close-hover: #C42B1C;
+  --pb-color-caption-close-fg: #FFFFFF; /* glyph on the red caption close, both themes */
+
+  /* Format dots in the sidebar (decorative, paired with the format name) */
+  --pb-color-format-jpeg: #D97706;
+  --pb-color-format-png: #2563EB;
+  --pb-color-format-webp: #059669;
+  --pb-color-format-avif: #7C3AED;
+  --pb-color-format-heic: #DB2777;
+  --pb-color-format-tiff: #64748B;
+
+  /* Compare view: transparency checkerboard and split handle */
+  --pb-color-canvas-a: #ECEDEF;
+  --pb-color-canvas-b: #E4E6E9;
+  --pb-color-grip-bg: #FFFFFF;
+  --pb-color-grip-fg: #1F2329;
+  --pb-color-grip-stroke: rgba(0, 0, 0, 0.45);
+  --pb-color-grip-shadow: rgba(0, 0, 0, 0.35);
+
+  /* Overlays */
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #E0E0E0;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #F3F3F3;
+  --pb-color-dialog-stroke: #D0D0D0;
+  --pb-color-smoke: rgba(0, 0, 0, 0.25);
+  --pb-color-smoke-strong: rgba(0, 0, 0, 0.55); /* compare view backdrop */
+
+  /* Scrollbars */
+  --pb-color-scrollbar-thumb: rgba(0, 0, 0, 0.38);
+
+  /* Groove behind segmented controls */
+  --pb-color-track: color-mix(in srgb, var(--pb-color-text-primary) 7%, transparent);
+  --pb-color-segment-selected: var(--pb-color-card);
+
+  /* Labels floating over a photo: the same dark glass in both themes (white text >= 7:1 even over white) */
+  --pb-color-glass: rgba(15, 18, 24, .74);
+  --pb-color-glass-fg: #FFFFFF;
+  --pb-color-glass-stroke: rgba(255, 255, 255, .22);
+
+  /* Focus ring: 2px in the accent text colour (>= 4.5:1 on every surface) with a 2px gap */
+  --pb-color-focus-outer: var(--pb-color-accent-text);
+
+  /* Elevation */
+  --pb-shadow-control: 0 1px 2px rgba(15, 23, 42, 0.07);
+  --pb-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.14);
+  --pb-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Dark theme (neutral). Palette blocks below override most of these. */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pb-color-window: #202020;
+  --pb-color-layer: #2B2B2B;
+  --pb-color-card: #1B1B1B;
+  --pb-color-card-secondary: #252525;
+  /* Translucent hairlines, tinted by each palette's text colour. Palettes do not override these. */
+  --pb-color-card-stroke: color-mix(in srgb, var(--pb-color-text-primary) 11%, transparent);
+  --pb-color-divider: color-mix(in srgb, var(--pb-color-text-primary) 11%, transparent);
+  --pb-color-header: #232323;
+
+  --pb-color-nav-selected: rgba(255, 255, 255, 0.08);
+  --pb-color-list-selected: rgba(255, 255, 255, 0.06);
+  --pb-color-row-hover: rgba(255, 255, 255, 0.05);
+  --pb-color-row-selected: #0F3A55;
+  --pb-color-row-selected-stroke: #2F7DB0;
+  --pb-color-subtle-hover: rgba(255, 255, 255, 0.06);
+
+  --pb-color-control-fill: #2D2D2D;
+  --pb-color-control-fill-hover: #333333;
+  --pb-color-control-fill-pressed: #292929;
+  --pb-color-control-stroke: color-mix(in srgb, var(--pb-color-text-primary) 16%, transparent);
+  --pb-color-control-strong-stroke: #8A8A8A;
+
+  --pb-color-input-fill: #1B1B1B;
+  --pb-color-input-stroke: color-mix(in srgb, var(--pb-color-text-primary) 22%, transparent);
+
+  --pb-color-text-primary: #F3F3F3;
+  --pb-color-text-secondary: #BDBDBD;
+  --pb-color-text-disabled: rgba(255, 255, 255, 0.3628);
+
+  --pb-color-accent: #4CC2FF;
+  --pb-color-accent-hover: rgba(76, 194, 255, 0.9);
+  --pb-color-accent-stroke: rgba(0, 0, 0, 0.14);
+  --pb-color-on-accent: #00243A;
+  --pb-color-accent-text: #7CCBFF;
+  --pb-color-accent-tint: rgba(76, 194, 255, 0.14);
+
+  --pb-color-success: #6CCB5F;
+  --pb-color-caution: #FCE100;
+  --pb-color-caution-bg: #433519;
+  --pb-color-critical: #FF99A4;
+  --pb-color-on-critical: #3A0710; /* >= 8.4:1 on every dark critical */
+  --pb-color-status: #1C1C1C;
+
+  --pb-color-caption-close-hover: #C42B1C;
+  --pb-color-caption-close-fg: #FFFFFF; /* glyph on the red caption close, both themes */
+
+  --pb-color-format-jpeg: #FBBF24;
+  --pb-color-format-png: #60A5FA;
+  --pb-color-format-webp: #34D399;
+  --pb-color-format-avif: #A78BFA;
+  --pb-color-format-heic: #F472B6;
+  --pb-color-format-tiff: #94A3B8;
+
+  --pb-color-canvas-a: #1C1F25;
+  --pb-color-canvas-b: #23272E;
+  --pb-color-grip-bg: #F3F4F6;
+  --pb-color-grip-fg: #1F2329;
+  --pb-color-grip-stroke: rgba(0, 0, 0, 0.6);
+  --pb-color-grip-shadow: rgba(0, 0, 0, 0.6);
+
+  --pb-color-flyout: #2C2C2C;
+  --pb-color-flyout-stroke: color-mix(in srgb, var(--pb-color-text-primary) 16%, transparent);
+  --pb-color-dialog: #2B2B2B;
+  --pb-color-dialog-footer: #202020;
+  --pb-color-dialog-stroke: color-mix(in srgb, var(--pb-color-text-primary) 18%, transparent);
+  --pb-color-smoke: rgba(0, 0, 0, 0.4);
+  --pb-color-smoke-strong: rgba(0, 0, 0, 0.65);
+
+  --pb-color-scrollbar-thumb: rgba(255, 255, 255, 0.4);
+  --pb-color-track: color-mix(in srgb, var(--pb-color-text-primary) 9%, transparent);
+  --pb-color-segment-selected: var(--pb-color-accent-tint);
+
+  --pb-color-focus-outer: var(--pb-color-accent-text);
+
+  --pb-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pb-shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --pb-shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Workbench palettes and contrast-adjusted foregrounds. */
+:root[data-palette="cobalt"][data-theme="light"] {
+  --pb-color-window: #EFF3F8;
+  --pb-color-layer: #F7F9FC;
+  --pb-color-card: #FFFFFF;
+  --pb-color-card-secondary: #F5F7FA;
+  --pb-color-card-stroke: #DCE3EC;
+  --pb-color-divider: #DCE3EC;
+  --pb-color-header: #F7F9FC;
+  --pb-color-nav-selected: #BDD1EB;
+  --pb-color-list-selected: #F3F5FD;
+  --pb-color-row-hover: #EEF1FB; /* 1.13:1 vs card */
+  --pb-color-row-selected: #DBEAFE;
+  --pb-color-row-selected-stroke: #86A4ED;
+  --pb-color-subtle-hover: #E6EBF9;
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F4F6FD;
+  --pb-color-control-fill-pressed: #E8EDFB;
+  --pb-color-control-stroke: #CFD5DE;
+  --pb-color-control-strong-stroke: #7C8695;
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #CFD5DE;
+  --pb-color-text-primary: #0F172A;
+  --pb-color-text-secondary: #4B5A70;
+  --pb-color-accent: #1D4ED8;
+  --pb-color-accent-hover: #1A45BE;
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #1D4ED8;
+  --pb-color-accent-tint: #E8EDFB;
+  --pb-color-success: #047354;
+  --pb-color-caution: #955407;
+  --pb-color-caution-bg: #F3EADF;
+  --pb-color-critical: #BE123C;
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #CFD5DE;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #EFF3F8;
+  --pb-color-dialog-stroke: #BDC3CB;
+  --pb-color-status: #E2E9F6;
+  --pb-color-scrollbar-thumb: #959FAD;
+}
+
+:root[data-palette="cobalt"][data-theme="dark"] {
+  --pb-color-window: #151922;
+  --pb-color-layer: #1C222E;
+  --pb-color-card: #10141C;
+  --pb-color-card-secondary: #181E29;
+  --pb-color-header: #1C222E;
+  --pb-color-nav-selected: #1E3A5F;
+  --pb-color-list-selected: #182332;
+  --pb-color-row-hover: #182332;
+  --pb-color-row-selected: #1E3A5F;
+  --pb-color-row-selected-stroke: #3C6AA5;
+  --pb-color-subtle-hover: #243246;
+  --pb-color-control-fill: #262C37;
+  --pb-color-control-fill-hover: #2C384B;
+  --pb-color-control-fill-pressed: #2F3F56;
+  --pb-color-control-strong-stroke: #7B8596;
+  --pb-color-input-fill: #10141C;
+  --pb-color-text-primary: #EDF2F9;
+  --pb-color-text-secondary: #A9B6CA;
+  --pb-color-accent: #60A5FA;
+  --pb-color-accent-hover: #73B0FB;
+  --pb-color-on-accent: #09182E;
+  --pb-color-accent-text: #66A9FA;
+  --pb-color-accent-tint: #1E2E44;
+  --pb-color-success: #4ADE9C;
+  --pb-color-caution: #FACC5A;
+  --pb-color-caution-bg: #3F3928;
+  --pb-color-critical: #FDA4AF;
+  --pb-color-flyout: #212632;
+  --pb-color-dialog: #1C222E;
+  --pb-color-dialog-footer: #151922;
+  --pb-color-status: #1A2331;
+  --pb-color-scrollbar-thumb: #666F7E;
+}
+
+:root[data-palette="terracotta"][data-theme="light"] {
+  --pb-color-window: #F5F1EB;
+  --pb-color-layer: #FAF8F4;
+  --pb-color-card: #FFFFFF;
+  --pb-color-card-secondary: #F8F5F0;
+  --pb-color-card-stroke: #E6DFD5;
+  --pb-color-divider: #E6DFD5;
+  --pb-color-header: #FAF8F4;
+  --pb-color-nav-selected: #EBC9B7;
+  --pb-color-list-selected: #FBF5F2;
+  --pb-color-row-hover: #F9EFEA; /* 1.13:1 vs card */
+  --pb-color-row-selected: #FCE7D6;
+  --pb-color-row-selected-stroke: #DDA07F;
+  --pb-color-subtle-hover: #F5EAE2;
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #FBF6F3;
+  --pb-color-control-fill-pressed: #F8EDE8;
+  --pb-color-control-stroke: #D8D2C8;
+  --pb-color-control-strong-stroke: #91867D;
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #D8D2C8;
+  --pb-color-text-primary: #271B12;
+  --pb-color-text-secondary: #6B5A4C;
+  --pb-color-accent: #B84A14;
+  --pb-color-accent-hover: #A24112;
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #AA4412;
+  --pb-color-accent-tint: #F8EDE8;
+  --pb-color-success: #446D0C;
+  --pb-color-caution: #806004;
+  --pb-color-caution-bg: #EFEBDE;
+  --pb-color-critical: #B91C45;
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #D8D2C8;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #F5F1EB;
+  --pb-color-dialog-stroke: #C6C0B7;
+  --pb-color-status: #F1E7DE;
+  --pb-color-scrollbar-thumb: #A99E94;
+}
+
+:root[data-palette="terracotta"][data-theme="dark"] {
+  --pb-color-window: #1C1917;
+  --pb-color-layer: #25211E;
+  --pb-color-card: #141210;
+  --pb-color-card-secondary: #1F1C19;
+  --pb-color-header: #25211E;
+  --pb-color-nav-selected: #4A2A18;
+  --pb-color-list-selected: #2B2017;
+  --pb-color-row-hover: #2B2017;
+  --pb-color-row-selected: #4A2A18;
+  --pb-color-row-selected-stroke: #975E34;
+  --pb-color-subtle-hover: #3E3025;
+  --pb-color-control-fill: #2F2B28;
+  --pb-color-control-fill-hover: #43372D;
+  --pb-color-control-fill-pressed: #4F3D2F;
+  --pb-color-control-strong-stroke: #8E8378;
+  --pb-color-input-fill: #141210;
+  --pb-color-text-primary: #F6EFE8;
+  --pb-color-text-secondary: #C2B3A4;
+  --pb-color-accent: #F59E56;
+  --pb-color-accent-hover: #F6AA6A;
+  --pb-color-on-accent: #241003;
+  --pb-color-accent-text: #F59E56;
+  --pb-color-accent-tint: #3D2B1D;
+  --pb-color-success: #A9D36A;
+  --pb-color-caution: #F5DC6E;
+  --pb-color-caution-bg: #413A23;
+  --pb-color-critical: #FDA4B4;
+  --pb-color-flyout: #292523;
+  --pb-color-dialog: #25211E;
+  --pb-color-dialog-footer: #1C1917;
+  --pb-color-status: #2B221B;
+  --pb-color-scrollbar-thumb: #776E65;
+}
+
+:root[data-palette="emerald"][data-theme="light"] {
+  --pb-color-window: #EEF5F2;
+  --pb-color-layer: #F6FAF8;
+  --pb-color-card: #FFFFFF;
+  --pb-color-card-secondary: #F3F8F6;
+  --pb-color-card-stroke: #D6E5DE;
+  --pb-color-divider: #D6E5DE;
+  --pb-color-header: #F6FAF8;
+  --pb-color-nav-selected: #B7D7CB;
+  --pb-color-list-selected: #F2F7F7;
+  --pb-color-row-hover: #EBF3F2; /* 1.13:1 vs card */
+  --pb-color-row-selected: #D1FAE5;
+  --pb-color-row-selected-stroke: #7ABFAF;
+  --pb-color-subtle-hover: #E4EFED;
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F3F8F8;
+  --pb-color-control-fill-pressed: #E7F1F1;
+  --pb-color-control-stroke: #C9D7D1;
+  --pb-color-control-strong-stroke: #798A84;
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #C9D7D1;
+  --pb-color-text-primary: #0D211B;
+  --pb-color-text-secondary: #476158;
+  --pb-color-accent: #0F766E;
+  --pb-color-accent-hover: #0D6861;
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #0E716A;
+  --pb-color-accent-tint: #E7F1F1;
+  --pb-color-success: #166534;
+  --pb-color-caution: #8C5C0A;
+  --pb-color-caution-bg: #F1EADF;
+  --pb-color-critical: #B4233C;
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #C9D7D1;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #EEF5F2;
+  --pb-color-dialog-stroke: #B8C5BF;
+  --pb-color-status: #E1EDEA;
+  --pb-color-scrollbar-thumb: #92A49D;
+}
+
+:root[data-palette="emerald"][data-theme="dark"] {
+  --pb-color-window: #121C19;
+  --pb-color-layer: #192622;
+  --pb-color-card: #0E1614;
+  --pb-color-card-secondary: #16211E;
+  --pb-color-header: #192622;
+  --pb-color-nav-selected: #134E4A;
+  --pb-color-list-selected: #112925;
+  --pb-color-row-hover: #112925;
+  --pb-color-row-selected: #134E4A;
+  --pb-color-row-selected-stroke: #1F8A7F;
+  --pb-color-subtle-hover: #1B3B35;
+  --pb-color-control-fill: #23302C;
+  --pb-color-control-fill-hover: #24403B;
+  --pb-color-control-fill-pressed: #254A44;
+  --pb-color-control-strong-stroke: #768B83;
+  --pb-color-input-fill: #0E1614;
+  --pb-color-text-primary: #E9F5F0;
+  --pb-color-text-secondary: #A3BDB3;
+  --pb-color-accent: #2DD4BF;
+  --pb-color-accent-hover: #46D9C7;
+  --pb-color-on-accent: #042420;
+  --pb-color-accent-text: #2DD4BF;
+  --pb-color-accent-tint: #143833;
+  --pb-color-success: #86EFAC;
+  --pb-color-caution: #F7D774;
+  --pb-color-caution-bg: #3D3D27;
+  --pb-color-critical: #FFA8B0;
+  --pb-color-flyout: #1E2A26;
+  --pb-color-dialog: #192622;
+  --pb-color-dialog-footer: #121C19;
+  --pb-color-status: #142925;
+  --pb-color-scrollbar-thumb: #62756E;
+}
+
+:root[data-palette="violet"][data-theme="light"] {
+  --pb-color-window: #F3F1F8;
+  --pb-color-layer: #F9F8FC;
+  --pb-color-card: #FFFFFF;
+  --pb-color-card-secondary: #F6F4FA;
+  --pb-color-card-stroke: #E1DCEB;
+  --pb-color-divider: #E1DCEB;
+  --pb-color-header: #F9F8FC;
+  --pb-color-nav-selected: #D3C8EA;
+  --pb-color-list-selected: #F7F3FD;
+  --pb-color-row-hover: #F4EFFB; /* 1.13:1 vs card */
+  --pb-color-row-selected: #EDE9FE;
+  --pb-color-row-selected-stroke: #B392ED;
+  --pb-color-subtle-hover: #EEE7F9;
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F8F4FD;
+  --pb-color-control-fill-pressed: #F0EAFB;
+  --pb-color-control-stroke: #D4CFDD;
+  --pb-color-control-strong-stroke: #878298;
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #D4CFDD;
+  --pb-color-text-primary: #1D1633;
+  --pb-color-text-secondary: #5C5475;
+  --pb-color-accent: #6D28D9;
+  --pb-color-accent-hover: #6023BF;
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #6D28D9;
+  --pb-color-accent-tint: #F0EAFB;
+  --pb-color-success: #0D705C;
+  --pb-color-caution: #8E540B;
+  --pb-color-caution-bg: #F2EADF;
+  --pb-color-critical: #BE185D;
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #D4CFDD;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #F3F1F8;
+  --pb-color-dialog-stroke: #C2BDCA;
+  --pb-color-status: #EBE5F6;
+  --pb-color-scrollbar-thumb: #A09BB0;
+}
+
+:root[data-palette="violet"][data-theme="dark"] {
+  --pb-color-window: #181622;
+  --pb-color-layer: #211E2E;
+  --pb-color-card: #12101A;
+  --pb-color-card-secondary: #1C1928;
+  --pb-color-header: #211E2E;
+  --pb-color-nav-selected: #3B2667;
+  --pb-color-list-selected: #211C30;
+  --pb-color-row-hover: #211C30;
+  --pb-color-row-selected: #3B2667;
+  --pb-color-row-selected-stroke: #6C53A9;
+  --pb-color-subtle-hover: #312B46;
+  --pb-color-control-fill: #2B2837;
+  --pb-color-control-fill-hover: #37324B;
+  --pb-color-control-fill-pressed: #3F3856;
+  --pb-color-control-strong-stroke: #867F99;
+  --pb-color-input-fill: #12101A;
+  --pb-color-text-primary: #F0ECFA;
+  --pb-color-text-secondary: #B7AECF;
+  --pb-color-accent: #A78BFA;
+  --pb-color-accent-hover: #B299FB;
+  --pb-color-on-accent: #1A0E33;
+  --pb-color-accent-text: #A78BFA;
+  --pb-color-accent-tint: #2D2642;
+  --pb-color-success: #5EE0C0;
+  --pb-color-caution: #FBD46D;
+  --pb-color-caution-bg: #41372B;
+  --pb-color-critical: #FDA4C8;
+  --pb-color-flyout: #252332;
+  --pb-color-dialog: #211E2E;
+  --pb-color-dialog-footer: #181622;
+  --pb-color-status: #221E31;
+  --pb-color-scrollbar-thumb: #6F6A81;
+}
+
+:root[data-palette="obsidian"][data-theme="light"] {
+  --pb-color-window: #F4F3EF;
+  --pb-color-layer: #FAF9F6;
+  --pb-color-card: #FFFFFF;
+  --pb-color-card-secondary: #F6F5F1;
+  --pb-color-card-stroke: #E3E0D7;
+  --pb-color-divider: #E3E0D7;
+  --pb-color-header: #FAF9F6;
+  --pb-color-nav-selected: #E4D3A5;
+  --pb-color-list-selected: #F8F6F1;
+  --pb-color-row-hover: #F5F1E7; /* 1.13:1 vs card */
+  --pb-color-row-selected: #FEF3C7;
+  --pb-color-row-selected-stroke: #C3B06D;
+  --pb-color-subtle-hover: #F0EDE2;
+  --pb-color-control-fill: #FFFFFF;
+  --pb-color-control-fill-hover: #F8F7F2;
+  --pb-color-control-fill-pressed: #F2EFE6;
+  --pb-color-control-stroke: #D5D3CA;
+  --pb-color-control-strong-stroke: #8A867D;
+  --pb-color-input-fill: #FFFFFF;
+  --pb-color-input-stroke: #D5D3CA;
+  --pb-color-text-primary: #1E1C17;
+  --pb-color-text-secondary: #605A4D;
+  --pb-color-accent: #7A5F00;
+  --pb-color-accent-hover: #6B5400;
+  --pb-color-on-accent: #FFFFFF;
+  --pb-color-accent-text: #7A5F00;
+  --pb-color-accent-tint: #F2EFE6;
+  --pb-color-success: #3A701C;
+  --pb-color-caution: #B03A0E;
+  --pb-color-caution-bg: #F5E5E0;
+  --pb-color-critical: #B11E3A;
+  --pb-color-flyout: #FFFFFF;
+  --pb-color-flyout-stroke: #D5D3CA;
+  --pb-color-dialog: #FFFFFF;
+  --pb-color-dialog-footer: #F4F3EF;
+  --pb-color-dialog-stroke: #C3C1B9;
+  --pb-color-status: #EDEAE1;
+  --pb-color-scrollbar-thumb: #A39F96;
+}
+
+:root[data-palette="obsidian"][data-theme="dark"] {
+  --pb-color-window: #141518;
+  --pb-color-layer: #1C1E22;
+  --pb-color-card: #0F1013;
+  --pb-color-card-secondary: #181A1F;
+  --pb-color-header: #1C1E22;
+  --pb-color-nav-selected: #423315;
+  --pb-color-list-selected: #261E12;
+  --pb-color-row-hover: #261E12;
+  --pb-color-row-selected: #423315;
+  --pb-color-row-selected-stroke: #936311;
+  --pb-color-subtle-hover: #362D1F;
+  --pb-color-control-fill: #26282C;
+  --pb-color-control-fill-hover: #3B3429;
+  --pb-color-control-fill-pressed: #473B27;
+  --pb-color-control-strong-stroke: #838485;
+  --pb-color-input-fill: #0F1013;
+  --pb-color-text-primary: #F1F1EF;
+  --pb-color-text-secondary: #B4B5B6;
+  --pb-color-accent: #F59E0B;
+  --pb-color-accent-hover: #F6AA28;
+  --pb-color-on-accent: #1F1402;
+  --pb-color-accent-text: #F59E0B;
+  --pb-color-accent-tint: #382A12;
+  --pb-color-success: #9BD770;
+  --pb-color-caution: #FB9A5C;
+  --pb-color-caution-bg: #3E2C22;
+  --pb-color-critical: #FF9FA8;
+  --pb-color-flyout: #212326;
+  --pb-color-dialog: #1C1E22;
+  --pb-color-dialog-footer: #141518;
+  --pb-color-status: #241F17;
+  --pb-color-scrollbar-thumb: #6C6D6F;
+}

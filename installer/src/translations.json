@@ -1,0 +1,107 @@
+{
+  "title": ["KiloFit Setup", "딱맞춤 · KiloFit 설치", "KiloFit セットアップ", "安装 KiloFit"],
+  "appName": ["KiloFit", "딱맞춤 · KiloFit", "KiloFit", "KiloFit"],
+  "language": ["Language", "언어", "言語", "语言"],
+  "close": ["Close", "닫기", "閉じる", "关闭"],
+  "back": ["Back", "뒤로", "戻る", "返回"],
+  "pauseMotion": ["Pause animation", "애니메이션 멈추기", "アニメーションを停止", "暂停动画"],
+  "playMotion": ["Play animation", "애니메이션 재생", "アニメーションを再生", "播放动画"],
+  "hudReady": ["Ready to install", "설치 준비됨", "インストールできます", "可以安装"],
+  "hudBusy": ["Installing", "설치 중", "インストール中", "正在安装"],
+  "hudDone": ["Installed", "설치 완료", "インストール完了", "安装完成"],
+  "hudError": ["Needs attention", "확인 필요", "確認が必要", "需要检查"],
+  "hudSpecs": ["100% LOCAL · JPEG · PNG · WebP", "100% 로컬 · JPEG · PNG · WebP", "100% ローカル · JPEG · PNG · WebP", "100% 本地 · JPEG · PNG · WebP"],
+  "subtitle": [
+    "Resize photos and fit them under a target file size, all on this PC.",
+    "여러 사진의 크기와 용량을 이 PC에서 한 번에 맞춰요.",
+    "写真のサイズと容量を、この PC でまとめて調整します。",
+    "批量调整照片尺寸，并压缩到目标大小。全部在本机处理。"
+  ],
+  "upgradeKeep": [
+    "Your presets and settings stay as they are.",
+    "프리셋과 설정은 그대로 유지돼요.",
+    "プリセットと設定はそのまま残ります。",
+    "预设和设置会保持不变。"
+  ],
+  "desktop": ["Add a desktop shortcut", "바탕 화면에 바로가기 만들기", "デスクトップにショートカットを作成", "创建桌面快捷方式"],
+  "autoLaunch": ["Open KiloFit when setup finishes", "설치가 끝나면 바로 실행", "完了後に KiloFit を起動", "安装完成后立即打开"],
+  "location": ["Install location", "설치 위치", "インストール先", "安装位置"],
+  "installButton": ["Install KiloFit", "설치하기", "インストール", "安装 KiloFit"],
+  "upgradeButton": ["Update KiloFit", "업데이트하기", "アップデート", "更新 KiloFit"],
+  "notices": ["Open-source notices", "오픈소스 고지", "オープンソースの表記", "开源声明"],
+  "noticesHeading": ["Copyright and open-source notices", "저작권 및 오픈소스 고지", "著作権とオープンソースの表記", "版权与开源声明"],
+  "step": ["Step {n} of 3", "3단계 중 {n}단계", "ステップ {n} / 3", "第 {n} 步，共 3 步"],
+  "verify": ["Checking the installer…", "설치 파일을 확인하고 있어요…", "インストーラーを確認しています…", "正在检查安装文件…"],
+  "install": ["Installing KiloFit…", "KiloFit을 설치하고 있어요…", "KiloFit をインストールしています…", "正在安装 KiloFit…"],
+  "options": ["Adding shortcuts…", "바로가기를 만들고 있어요…", "ショートカットを作成しています…", "正在创建快捷方式…"],
+  "check": ["Check", "확인", "確認", "检查"],
+  "setup": ["Install", "설치", "インストール", "安装"],
+  "finish": ["Shortcuts", "바로가기", "ショートカット", "快捷方式"],
+  "done": ["KiloFit is installed", "설치가 끝났어요", "インストールが完了しました", "KiloFit 已安装"],
+  "upgraded": ["KiloFit is up to date", "업데이트가 끝났어요", "アップデートが完了しました", "KiloFit 已更新"],
+  "complete": [
+    "Open it now, or find it in the Start menu later.",
+    "지금 실행하거나 나중에 시작 메뉴에서 열 수 있어요.",
+    "今すぐ起動するか、あとでスタートメニューから開けます。",
+    "可以立即打开，也可以稍后从开始菜单打开。"
+  ],
+  "completeUpgraded": [
+    "Your presets and settings were kept.",
+    "프리셋과 설정은 그대로 남아 있어요.",
+    "プリセットと設定はそのまま残っています。",
+    "预设和设置均已保留。"
+  ],
+  "openingSoon": ["KiloFit will open in a moment.", "잠시 후 KiloFit이 열려요.", "まもなく KiloFit が起動します。", "KiloFit 即将打开。"],
+  "launch": ["Open KiloFit", "KiloFit 실행", "KiloFit を起動", "打开 KiloFit"],
+  "errorTitle": ["Setup didn't finish", "설치를 마치지 못했어요", "セットアップを完了できませんでした", "安装未完成"],
+  "errIntegrity": [
+    "This installer is damaged. Download it again and run the new copy.",
+    "설치 파일이 손상됐어요. 다시 내려받아 실행해 주세요.",
+    "インストーラーが破損しています。もう一度ダウンロードして実行してください。",
+    "安装文件已损坏。请重新下载后再运行。"
+  ],
+  "errExtract": [
+    "Setup couldn't write its temporary files. Free up some disk space, then try again.",
+    "임시 파일을 만들지 못했어요. 디스크 공간을 확보한 뒤 다시 시도해 주세요.",
+    "一時ファイルを作成できませんでした。ディスクの空き容量を増やして再試行してください。",
+    "无法写入临时文件。请释放磁盘空间后重试。"
+  ],
+  "errInstall": [
+    "KiloFit couldn't be installed. Close KiloFit if it's open, then try again.",
+    "KiloFit을 설치하지 못했어요. 실행 중이면 종료한 뒤 다시 시도해 주세요.",
+    "KiloFit をインストールできませんでした。起動中の場合は終了して再試行してください。",
+    "无法安装 KiloFit。如果它正在运行，请先关闭，然后重试。"
+  ],
+  "errConflict": [
+    "KiloFit is open, so its files can't be replaced. Close it, then try again.",
+    "KiloFit이 실행 중이라 파일을 바꿀 수 없어요. 종료한 뒤 다시 시도해 주세요.",
+    "KiloFit が起動中のため、ファイルを置き換えられません。終了して再試行してください。",
+    "KiloFit 正在运行，无法替换文件。请关闭后重试。"
+  ],
+  "errNewer": [
+    "KiloFit {from} is already installed, which is newer than {to}. Nothing was changed.",
+    "더 새로운 KiloFit {from}이(가) 이미 설치돼 있어요. {to}(으)로 바꾸지 않았어요.",
+    "{to} より新しい KiloFit {from} がすでにインストールされています。変更はありません。",
+    "已安装比 {to} 更新的 KiloFit {from}。未做任何更改。"
+  ],
+  "errOptions": [
+    "KiloFit is installed, but its shortcuts couldn't be created. Try that step again.",
+    "KiloFit은 설치됐지만 바로가기를 만들지 못했어요. 이 단계만 다시 시도해 주세요.",
+    "KiloFit はインストールされましたが、ショートカットを作成できませんでした。この手順だけ再試行してください。",
+    "KiloFit 已安装，但无法创建快捷方式。请重试此步骤。"
+  ],
+  "errLaunch": [
+    "KiloFit is installed but didn't open. Try again, or open it from the Start menu.",
+    "설치는 끝났지만 KiloFit을 실행하지 못했어요. 다시 시도하거나 시작 메뉴에서 열어 주세요.",
+    "インストールは完了しましたが、KiloFit を起動できませんでした。再試行するか、スタートメニューから開いてください。",
+    "安装已完成，但无法打开 KiloFit。请重试，或从开始菜单打开。"
+  ],
+  "errBusy": [
+    "Another installer is running. Wait for it to finish, then try again.",
+    "다른 설치 프로그램이 실행 중이에요. 끝난 뒤 다시 시도해 주세요.",
+    "別のインストーラーが実行中です。終了してから再試行してください。",
+    "另一个安装程序正在运行。请等它完成后重试。"
+  ],
+  "retry": ["Try again", "다시 시도", "再試行", "重试"],
+  "retryOptions": ["Try shortcuts again", "바로가기 다시 만들기", "ショートカットを再作成", "重新创建快捷方式"]
+}

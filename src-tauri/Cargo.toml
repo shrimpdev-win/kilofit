@@ -1,0 +1,57 @@
+[package]
+name = "image-batch"
+version = "0.2.0"
+description = "KiloFit (딱맞춤) - Local batch image resizer that fits photos to an exact size and KB target"
+edition = "2024"
+license = "GPL-3.0-only"
+authors = ["shrimpdev <shrimpdev001@gmail.com>"]
+homepage = "https://shrimpdev.win/en/programs/kilofit/"
+repository = "https://github.com/shrimpdev-win/kilofit"
+
+[lib]
+name = "image_batch_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[features]
+default = ["lossy-webp"]
+lossy-webp = ["dep:webp"]
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+image = { version = "=0.25.9", default-features = false, features = ["jpeg", "png", "webp"] }
+fast_image_resize = { version = "5", default-features = false, features = ["image"] }
+jpeg-encoder = { version = "0.6", features = ["simd"] }
+jpeg-decoder = { version = "0.3", default-features = false }
+kamadak-exif = "0.6"
+img-parts = "0.3"
+moxcms = "0.7"
+webp = { version = "=0.3.1", default-features = false, optional = true }
+tempfile = "3"
+uuid = { version = "1", features = ["v4"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Storage_FileSystem",
+  "Win32_System_SystemInformation",
+  "Win32_System_SystemServices",
+] }
+
+[profile.release]
+panic = "unwind"
+debug = "line-tables-only"
+split-debuginfo = "packed"
+strip = false
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 2
